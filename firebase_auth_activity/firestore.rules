@@ -1,0 +1,36 @@
+// Guided Activity 3 - Firebase Authentication and Authorization.
+// Roles live in users/<UID>; items live in items/<auto-ID>.
+// Only admins may write items, no client may write role documents, and every
+// other path is denied.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // Role documents are created and changed by the project owner only.
+    // A signed-in account may read its own role document (the app's RoleGate).
+    match /users/{uid} {
+      allow read: if isSignedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Everyone signed in can see the practice inventory.
+    // Only an admin may create, update or delete an item.
+    match /items/{itemId} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Deny every other path.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

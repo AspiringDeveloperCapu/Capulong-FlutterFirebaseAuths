@@ -8,13 +8,14 @@ Simple Inventory (Flutter + Firebase) with admin and regular-user access.
 
 ## Contents
 
-| File | Description |
+| Path | Description |
 | --- | --- |
-| `Capulong_BSCS3A_Auth.zip` | `firebase_auth_activity/lib/main.dart` and `firebase_auth_activity/firestore.rules` (submission) |
-| `Capulong_BSCS3A_Auth.pdf` | Testing checklist (8/8 Pass), four screenshots, reflection (submission) |
-| `Capulong_BSCS3A_Auth.docx` | Editable source of the report |
-| `evidence/screenshots/` | The four required screenshots |
-| `evidence/terminal/` | `flutter analyze` and `flutter test` output |
+| `firebase_auth_activity/lib/main.dart` | The app: AuthGate, Login/Register, RoleGate, InventoryScreen |
+| `firebase_auth_activity/firestore.rules` | The published Firestore security rules |
+| `submission/Capulong_BSCS3A_Auth.pdf` | Testing checklist (8/8 Pass), four screenshots, reflection |
+| `submission/Capulong_BSCS3A_Auth.docx` | Editable source of the report |
+| `submission/evidence/screenshots/` | The four required screenshots |
+| `submission/evidence/terminal/` | `flutter analyze` and `flutter test` output |
 
 ## How the access control works
 
