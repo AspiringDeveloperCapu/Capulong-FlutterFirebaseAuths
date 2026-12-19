@@ -1,0 +1,12 @@
+﻿00:00 +0: loading C:/Users/jacob/Documents/School/Comsci 3rd Year/2nd Semester/Electives 2/Activity 2/firebase_student_records/firebase_student_records - Copy/test/inventory_validation_test.dart
+00:00 +0: validateItemName (1-80 characters) rejects an empty name
+00:00 +1: validateItemName (1-80 characters) accepts a normal name and trims it
+00:00 +2: validateItemName (1-80 characters) accepts exactly 80 characters and rejects 81
+00:00 +3: validateQuantity (whole numbers from 0 to 999999) rejects an empty quantity
+00:00 +4: validateQuantity (whole numbers from 0 to 999999) rejects values that are not whole numbers
+00:00 +5: validateQuantity (whole numbers from 0 to 999999) rejects quantities outside 0 - 999999
+00:00 +6: validateQuantity (whole numbers from 0 to 999999) accepts the boundaries and normal values
+00:00 +7: describeAuthError explains a wrong password in plain words
+00:00 +8: describeAuthError explains a mismatched or unknown account
+00:00 +9: describeAuthError falls back to the provider message
+00:00 +10: All tests passed!
